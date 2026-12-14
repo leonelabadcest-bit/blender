@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlenderLab 3D | Fundamentos de Modelado</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <!-- Barra de progreso de lectura (Funcionalidad complementaria 1) -->
+  <div id="barra-progreso"></div>
+
+  <!-- 1. INICIO: Encabezado, identidad visual y menú de navegación -->
+  <header class="encabezado">
+    <div class="contenedor nav-contenedor">
+      <a href="#inicio" class="logo">
+        <span class="logo-icono">🧊</span>
+        <span>Blender<strong>Lab</strong></span>
+      </a>
+      <button id="btn-menu" class="btn-menu" aria-label="Abrir menú">☰</button>
+      <nav id="menu-principal" class="menu">
+        <a href="#introduccion">Intro</a>
+        <a href="#interfaz">Interfaz</a>
+        <a href="#navegacion">Navegación</a>
+        <a href="#ejes-objetos">Ejes y Objetos</a>
+        <a href="#transformaciones">Transformar</a>
+        <a href="#modos-malla">Modos y Malla</a>
+        <a href="#atajos">Atajos</a>
+        <a href="#tutorial">Tutorial</a>
+        <a href="#actividad">Practicar</a>
+        <a href="#evaluacion">Evaluar</a>
+      </nav>
+      <!-- Botón Modo Claro / Oscuro (Funcionalidad complementaria 2) -->
+      <button id="btn-tema" class="btn-tema" title="Cambiar tema">🌓</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Banner Principal -->
+    <section id="inicio" class="hero">
+      <div class="contenedor hero-contenido">
+        <span class="etiqueta">Dibujo Técnico · Tercero de Bachillerato</span>
+        <h1>Domina los fundamentos del modelado 3D en Blender</h1>
+        <p>Una plataforma interactiva diseñada para aprender desde cero, practicar transformaciones en tiempo real y evaluar tus conocimientos.</p>
+        <div class="hero-botones">
+          <a href="#introduccion" class="btn btn-primario">1. Aprender</a>
+          <a href="#actividad" class="btn btn-secundario">2. Practicar</a>
+          <a href="#evaluacion" class="btn btn-secundario">3. Evaluar</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. INTRODUCCIÓN A BLENDER -->
+    <section id="introduccion" class="seccion">
+      <div class="contenedor">
+        <h2>2. Introducción a Blender</h2>
+        <p class="subtitulo">¿Qué es Blender y por qué es el estándar libre del diseño tridimensional?</p>
+        <div class="grid-3">
+          <article class="tarjeta">
+            <h3>Definición</h3>
+            <p>Blender es una suite de creación 3D gratuita y de código abierto (software libre) multiplataforma que abarca todo el flujo de producción tridimensional.</p>
+          </article>
+          <article class="tarjeta">
+            <h3>Características</h3>
+            <ul>
+              <li>Código abierto y sin costo de licencia.</li>
+              <li>Motores de renderizado integrados (Cycles y EEVEE).</li>
+              <li>Ligero, multiplataforma y altamente personalizable.</li>
+            </ul>
+          </article>
+          <article class="tarjeta">
+            <h3>Importancia y Aplicaciones</h3>
+            <p>Se utiliza en diseño industrial, arquitectura, videojuegos, animación cinematográfica, impresión 3D y efectos visuales (VFX).</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. INTERFAZ DE BLENDER -->
+    <section id="interfaz" class="seccion seccion-alt">
+      <div class="contenedor">
+        <h2>3. Interfaz de Blender</h2>
+        <p class="subtitulo">Áreas principales del espacio de trabajo por defecto (Layout).</p>
+        <div class="grid-2">
+          <div class="tarjeta">
+            <h3>1. Vista 3D (3D Viewport)</h3>
+            <p>Área central donde se visualizan, modelan y manipulan todos los objetos en el espacio tridimensional.</p>
+          </div>
+          <div class="tarjeta">
+            <h3>2. Outliner (Esquema)</h3>
+            <p>Panel superior derecho que muestra la jerarquía de todos los objetos, luces, cámaras y colecciones de la escena.</p>
+          </div>
+          <div class="tarjeta">
+            <h3>3. Editor de Propiedades</h3>
+            <p>Panel inferior derecho con pestañas para configurar renderizado, modificadores, materiales, mundo y transformaciones.</p>
+          </div>
+          <div class="tarjeta">
+            <h3>4. Línea de Tiempo (Timeline)</h3>
+            <p>Barra inferior utilizada para controlar fotogramas clave y reproducir animaciones.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. NAVEGACIÓN 3D -->
+    <section id="navegacion" class="seccion">
+      <div class="contenedor">
+        <h2>4. Navegación en el Espacio 3D</h2>
+        <p class="subtitulo">Controles esenciales del ratón para desplazarte por la escena.</p>
+        <div class="grid-3">
+          <article class="tarjeta tarjeta-centro">
+            <div class="icono-grande">🖱️</div>
+            <h3>Rotar (Orbitar)</h3>
+            <p>Mantén presionado el <strong>botón central (rueda)</strong> del ratón y mueve el cursor para girar alrededor del objeto.</p>
+          </article>
+          <article class="tarjeta tarjeta-centro">
+            <div class="icono-grande">✋</div>
+            <h3>Desplazar (Paneo)</h3>
+            <p>Mantén presionada la tecla <strong>Shift + botón central</strong> del ratón para mover la vista lateral o verticalmente.</p>
+          </article>
+          <article class="tarjeta tarjeta-centro">
+            <div class="icono-grande">🔍</div>
+            <h3>Acercar y Alejar (Zoom)</h3>
+            <p>Gira la <strong>rueda del ratón</strong> hacia adelante para acercarte o hacia atrás para alejarte (o usa <strong>Ctrl + botón central</strong>).</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. EJES Y COORDENADAS + 6. OBJETOS BÁSICOS -->
+    <section id="ejes-objetos" class="seccion seccion-alt">
+      <div class="contenedor">
+        <h2>5. Ejes y Coordenadas &amp; 6. Objetos Básicos</h2>
+        <div class="grid-2">
+          <!-- Ejes -->
+          <div class="tarjeta">
+            <h3>Sistema de Coordenadas Cartesianas</h3>
+            <p>Blender utiliza un sistema de tres ejes perpendiculares para ubicar cualquier punto en el espacio:</p>
+            <ul class="lista-ejes">
+              <li><span class="badge eje-x">Eje X (Rojo)</span> Ancho: movimiento de izquierda a derecha.</li>
+              <li><span class="badge eje-y">Eje Y (Verde)</span> Profundidad: movimiento hacia adelante y atrás.</li>
+              <li><span class="badge eje-z">Eje Z (Azul)</span> Altura: movimiento hacia arriba y abajo.</li>
+            </ul>
+            <!-- Diagrama SVG ilustrativo -->
+            <svg viewBox="0 0 240 160" class="diagrama-svg" aria-label="Diagrama de ejes X, Y y Z">
+              <line x1="120" y1="100" x2="120" y2="20" stroke="#3b82f6" stroke-width="4" />
+              <text x="128" y="30" fill="#3b82f6" font-weight="bold">Z (Altura)</text>
+              <line x1="120" y1="100" x2="210" y2="125" stroke="#ef4444" stroke-width="4" />
+              <text x="185" y="145" fill="#ef4444" font-weight="bold">X (Ancho)</text>
+              <line x1="120" y1="100" x2="40" y2="135" stroke="#22c55e" stroke-width="4" />
+              <text x="15" y="150" fill="#22c55e" font-weight="bold">Y (Profundidad)</text>
+              <circle cx="120" cy="100" r="5" fill="#f59e0b" />
+            </svg>
+          </div>
+
+          <!-- Primitivas -->
+          <div class="tarjeta">
+            <h3>Mallas Primitivas (Shift + A)</h3>
+            <p>Son las figuras geométricas base a partir de las cuales se construye cualquier modelo complejo:</p>
+            <div class="grid-primitivas">
+              <div class="primitiva"><strong>Cubo:</strong> 6 caras cuadradas; base ideal para arquitectura y objetos mecánicos.</div>
+              <div class="primitiva"><strong>Esfera UV:</strong> Compuesta por anillos y segmentos; útil para formas orgánicas o planetas.</div>
+              <div class="primitiva"><strong>Cilindro:</strong> Dos tapas circulares unidas por una cara curva; ideal para tubos y ruedas.</div>
+              <div class="primitiva"><strong>Cono:</strong> Base circular que converge en un vértice superior.</div>
+              <div class="primitiva"><strong>Plano:</strong> Superficie bidimensional de 4 vértices usada como suelo o pared.</div>
+              <div class="primitiva"><strong>Toroide:</strong> Figura en forma de anillo o dona generada al rotar un círculo.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. TRANSFORMACIONES -->
+    <section id="transformaciones" class="seccion">
+      <div class="contenedor">
+        <h2>7. Transformaciones Básicas</h2>
+        <p class="subtitulo">Operaciones fundamentales para posicionar, orientar y dimensionar objetos.</p>
+        <div class="grid-3">
+          <article class="tarjeta">
+            <h3>Mover (Grab) — Tecla <kbd>G</kbd></h3>
+            <p>Desplaza el objeto a una nueva coordenada. Puedes restringir el movimiento presionando <kbd>G</kbd> seguido de <kbd>X</kbd>, <kbd>Y</kbd> o <kbd>Z</kbd>.</p>
+          </article>
+          <article class="tarjeta">
+            <h3>Rotar (Rotate) — Tecla <kbd>R</kbd></h3>
+            <p>Gira el objeto alrededor de su punto de pivote. Permite ingresar grados exactos desde el teclado (ej. <kbd>R</kbd> + <kbd>Z</kbd> + <kbd>90</kbd>).</p>
+          </article>
+          <article class="tarjeta">
+            <h3>Escalar (Scale) — Tecla <kbd>S</kbd></h3>
+            <p>Aumenta o reduce el tamaño del objeto de forma uniforme o a lo largo de un eje específico.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. MODOS DE TRABAJO + 9. COMPONENTES DE UNA MALLA -->
+    <section id="modos-malla" class="seccion seccion-alt">
+      <div class="contenedor">
+        <h2>8. Modos de Trabajo &amp; 9. Componentes de una Malla</h2>
+        <div class="grid-2">
+          <div class="tarjeta">
+            <h3>Modo Objeto vs. Modo Edición (<kbd>Tab</kbd>)</h3>
+            <p><strong>Modo Objeto (Object Mode):</strong> Permite seleccionar, mover, rotar o escalar el objeto completo como una unidad indivisible sin alterar su forma interna.</p>
+            <p><strong>Modo Edición (Edit Mode):</strong> Permite ingresar dentro de la geometría del objeto para modificar su estructura interna punto por punto.</p>
+          </div>
+          <div class="tarjeta">
+            <h3>Elementos de una Malla (Mesh)</h3>
+            <ul>
+              <li><strong>Vértice (Tecla <kbd>1</kbd>):</strong> Punto único en el espacio 3D definido por coordenadas (X, Y, Z).</li>
+              <li><strong>Arista (Tecla <kbd>2</kbd>):</strong> Segmento de línea recta que conecta exactamente dos vértices.</li>
+              <li><strong>Cara (Tecla <kbd>3</kbd>):</strong> Superficie plana cerrada delimitada por tres o más aristas (triángulos, quads o n-gons).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. ATAJOS DE TECLADO -->
+    <section id="atajos" class="seccion">
+      <div class="contenedor">
+        <h2>10. Atajos de Teclado Esenciales</h2>
+        <div class="tabla-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Atajo</th>
+                <th>Comando en inglés</th>
+                <th>Función en Blender</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><kbd>Shift</kbd> + <kbd>A</kbd></td><td>Add</td><td>Agregar nuevos objetos o mallas primitivas a la escena.</td></tr>
+              <tr><td><kbd>G</kbd> / <kbd>R</kbd> / <kbd>S</kbd></td><td>Grab / Rotate / Scale</td><td>Mover, rotar o escalar el elemento seleccionado.</td></tr>
+              <tr><td><kbd>Tab</kbd></td><td>Toggle Edit Mode</td><td>Alternar rápidamente entre Modo Objeto y Modo Edición.</td></tr>
+              <tr><td><kbd>E</kbd></td><td>Extrude</td><td>Extruir vértices, aristas o caras en Modo Edición.</td></tr>
+              <tr><td><kbd>Ctrl</kbd> + <kbd>R</kbd></td><td>Loop Cut</td><td>Crear un corte en bucle alrededor de una malla.</td></tr>
+              <tr><td><kbd>X</kbd> o <kbd>Supr</kbd></td><td>Delete</td><td>Eliminar los objetos o componentes seleccionados.</td></tr>
+              <tr><td><kbd>Shift</kbd> + <kbd>D</kbd></td><td>Duplicate</td><td>Duplicar el objeto seleccionado.</td></tr>
+              <tr><td><kbd>Ctrl</kbd> + <kbd>Z</kbd></td><td>Undo</td><td>Deshacer la última acción realizada.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. PRIMER MODELADO 3D -->
+    <section id="tutorial" class="seccion seccion-alt">
+      <div class="contenedor">
+        <h2>11. Primer Modelado 3D: Taza Básica</h2>
+        <p class="subtitulo">Tutorial paso a paso para modelar tu primer objeto en Blender. <em>(Reemplaza los marcadores con tus propias capturas en la carpeta <code>img/</code>)</em>.</p>
+        <div class="grid-2">
+          <article class="tarjeta paso-tutorial">
+            <div class="captura-placeholder">
+              <img src="img/paso1.png" alt="Paso 1: Cilindro base" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="placeholder-box">📸 Guarda tu captura como <code>img/paso1.png</code></div>
+            </div>
+            <h3>Paso 1: Crear la base cilíndrica</h3>
+            <p>Borra el cubo inicial (<kbd>X</kbd>), presiona <kbd>Shift</kbd> + <kbd>A</kbd> &rarr; <em>Malla &rarr; Cilindro</em> y entra en <strong>Modo Edición</strong> con <kbd>Tab</kbd>.</p>
+          </article>
+
+          <article class="tarjeta paso-tutorial">
+            <div class="captura-placeholder">
+              <img src="img/paso2.png" alt="Paso 2: Vaciar interior" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="placeholder-box">📸 Guarda tu captura como <code>img/paso2.png</code></div>
+            </div>
+            <h3>Paso 2: Vaciar el interior de la taza</h3>
+            <p>Selecciona la cara superior (<kbd>3</kbd>), presiona <kbd>I</kbd> (Inset) para crear el borde del grosor y luego <kbd>E</kbd> hacia abajo en el eje <kbd>Z</kbd> para hundir el interior.</p>
+          </article>
+
+          <article class="tarjeta paso-tutorial">
+            <div class="captura-placeholder">
+              <img src="img/paso3.png" alt="Paso 3: Cortes de soporte" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="placeholder-box">📸 Guarda tu captura como <code>img/paso3.png</code></div>
+            </div>
+            <h3>Paso 3: Preparar el asa con Loop Cuts</h3>
+            <p>Presiona <kbd>Ctrl</kbd> + <kbd>R</kbd>, gira la rueda del ratón para hacer dos cortes horizontales y selecciona dos caras laterales donde irá el asa.</p>
+          </article>
+
+          <article class="tarjeta paso-tutorial">
+            <div class="captura-placeholder">
+              <img src="img/paso4.png" alt="Paso 4: Extruir asa y suavizar" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="placeholder-box">📸 Guarda tu captura como <code>img/paso4.png</code></div>
+            </div>
+            <h3>Paso 4: Extruir el asa y suavizar</h3>
+            <p>Extruye las caras laterales con <kbd>E</kbd>, únelas con clic derecho &rarr; <em>Bridge Edge Loops</em>, vuelve a Modo Objeto (<kbd>Tab</kbd>) y aplica <em>Shade Smooth</em>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. ACTIVIDAD INTERACTIVA -->
+    <section id="actividad" class="seccion">
+      <div class="contenedor">
+        <h2>12. Actividad Interactiva: Simulador de Transformaciones 3D</h2>
+        <p class="subtitulo"><strong>Instrucciones:</strong> Manipula los controles deslizantes o usa los botones de atajos para aplicar transformaciones de posición (X/Y), rotación (R) y escala (S) sobre el cubo 3D.</p>
+
+        <div class="simulador-grid tarjeta">
+          <div class="visor-3d" id="visor-3d">
+            <div class="eje-guia-x">Eje X</div>
+            <div class="eje-guia-y">Eje Y</div>
+            <div id="cubo-interactivo" class="cubo-3d">
+              <span>CUBO</span>
+            </div>
+            <div id="estado-simulador" class="estado-badge">Listo para transformar</div>
+          </div>
+
+          <div class="controles-simulador">
+            <div class="control-grupo">
+              <label for="ctrl-x">Mover en Eje X (<kbd>G</kbd> + <kbd>X</kbd>): <strong id="val-x">0</strong> px</label>
+              <input type="range" id="ctrl-x" min="-120" max="120" value="0">
+            </div>
+
+            <div class="control-grupo">
+              <label for="ctrl-y">Mover en Eje Y (<kbd>G</kbd> + <kbd>Y</kbd>): <strong id="val-y">0</strong> px</label>
+              <input type="range" id="ctrl-y" min="-80" max="80" value="0">
+            </div>
+
+            <div class="control-grupo">
+              <label for="ctrl-r">Rotación (<kbd>R</kbd>): <strong id="val-r">0</strong>°</label>
+              <input type="range" id="ctrl-r" min="-180" max="180" value="0">
+            </div>
+
+            <div class="control-grupo">
+              <label for="ctrl-s">Escala (<kbd>S</kbd>): <strong id="val-s">1.0</strong>x</label>
+              <input type="range" id="ctrl-s" min="0.5" max="1.8" step="0.1" value="1">
+            </div>
+
+            <div class="botones-reto">
+              <button type="button" id="btn-reto" class="btn btn-primario">🎯 Probar Reto Práctico</button>
+              <button type="button" id="btn-reiniciar-sim" class="btn btn-secundario">🔄 Reiniciar</button>
+            </div>
+            <p id="mensaje-reto" class="feedback-sim"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13. EVALUACIÓN INTERACTIVA DE CONOCIMIENTOS -->
+    <section id="evaluacion" class="seccion seccion-alt">
+      <div class="contenedor">
+        <h2>13. Evaluación de Conocimientos</h2>
+        <p class="subtitulo">Responde las 10 preguntas sobre fundamentos de Blender. Debes completar todas antes de calificar.</p>
+
+        <form id="form-evaluacion" class="tarjeta" novalidate>
+          <div id="contenedor-preguntas"></div>
+
+          <div id="error-validacion" class="alerta-error" hidden></div>
+
+          <div class="acciones-eval">
+            <button type="submit" class="btn btn-primario">Finalizar y Calificar</button>
+            <button type="button" id="btn-reiniciar-eval" class="btn btn-secundario">Reiniciar Evaluación</button>
+          </div>
+
+          <div id="resultado-eval" class="resultado-caja" hidden></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- 14. CRÉDITOS Y REFERENCIAS -->
+  <footer id="creditos" class="pie">
+    <div class="contenedor grid-2">
+      <div>
+        <h3>14. Créditos del Proyecto</h3>
+        <p><strong>Autor:</strong> Leonel Abad</p>
+        <p><strong>Asignatura:</strong> CAD</p>
+        <p><strong>Tecnologías:</strong> HTML5, CSS3, JavaScript y Blender.</p>
+      </div>
+      <div>
+        <h3>Referencias Bibliográficas</h3>
+        <ul>
+          <li>Blender Foundation. (2026). <em>Blender Reference Manual</em>. docs.blender.org</li>
+          <li>MDN Web Docs. (2026). <em>Guía de HTML5, CSS3 y JavaScript</em>. developer.mozilla.org</li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
