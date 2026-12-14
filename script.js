@@ -2,6 +2,21 @@ let nombreUsuario = "";
 let puntajeFinal = 0;
 let puntajeMaximo = 10; // Ajusta según el total de preguntas de tu test
 
+const nombre = document.getElementById("nombreEstudiante").value;
+
+const resultadoFinal = document.getElementById("resultado-final");
+
+document.getElementById("nombre-final").textContent =
+    "Estudiante: " + nombre;
+
+document.getElementById("calificacion-final").textContent =
+    "Calificación: " + puntaje + "/10";
+
+document.getElementById("estado-final").textContent =
+    puntaje >= 7 ? "¡Aprobado!" : "No aprobado";
+
+resultadoFinal.style.display = "block";
+
 // 1. Validar que ingrese su nombre antes de empezar
 function iniciarEvaluacion() {
   const inputNombre = document.getElementById("nombreEstudiante").value.trim();
