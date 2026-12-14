@@ -5,6 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>BlenderLab 3D | Fundamentos de Modelado</title>
   <link rel="stylesheet" href="estilos.css">
+  <!-- Librería para generar PDF -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<!-- Librería para enviar notificaciones por correo -->
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script type="text/javascript">
+   (function(){
+      emailjs.init({
+        publicKey: "TU_PUBLIC_KEY_DE_EMAILJS", // Reemplazar luego
+      });
+   })();
+</script>
 </head>
 <body>
   <!-- Barra de progreso de lectura (Funcionalidad complementaria 1) -->
@@ -335,6 +347,13 @@
     </section>
 
     <!-- 13. EVALUACIÓN INTERACTIVA DE CONOCIMIENTOS -->
+    <!-- Antes o al inicio de la evaluación -->
+<div id="inicio-evaluacion">
+  <label for="nombreEstudiante">Ingresa tu nombre completo:</label>
+  <input type="text" id="nombreEstudiante" placeholder="Ej. Juan Pérez" required>
+  <button onclick="iniciarEvaluacion()">Comenzar Evaluación</button>
+</div>
+
     <section id="evaluacion" class="seccion seccion-alt">
       <div class="contenedor">
         <h2>13. Evaluación de Conocimientos</h2>
@@ -354,6 +373,14 @@
         </form>
       </div>
     </section>
+    
+
+<!-- Al finalizar la evaluación -->
+<div id="resultado-final" style="display: none;">
+  <h2 id="texto-resultado"></h2>
+  <p id="estado-envio">Enviando resultados al instructor...</p>
+  <button onclick="descargarCertificado()">Descargar Certificado (PDF)</button>
+</div>
   </main>
 
   <!-- 14. CRÉDITOS Y REFERENCIAS -->
