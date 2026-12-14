@@ -1,3 +1,89 @@
+let nombreUsuario = "";
+let puntajeFinal = 0;
+let puntajeMaximo = 10; // Ajusta según el total de preguntas de tu test
+
+// 1. Validar que ingrese su nombre antes de empezar
+function iniciarEvaluacion() {
+  const inputNombre = document.getElementById("nombreEstudiante").value.trim();
+  if (inputNombre === "") {
+    alert("Por favor, ingresa tu nombre completo antes de continuar.");
+    return;
+  }
+  nombreUsuario = inputNombre;
+  document.getElementById("inicio-evaluacion").style.display = "none";
+  // Aquí muestras las preguntas de tu evaluación
+}
+
+// 2. Llamar a esta función cuando el usuario termine el test
+function finalizarEvaluacion(aciertos, totalPreguntas) {
+  puntajeFinal = aciertos;
+  puntajeMaximo = totalPreguntas;
+
+  document.getElementById("resultado-final").style.display = "block";
+  document.getElementById("texto-resultado").innerText = 
+    `¡Evaluación completada, ${nombreUsuario}! Tu nota es: ${puntajeFinal} / ${puntajeMaximo}`;
+
+  // Enviar aviso automático a tu correo
+  enviarAvisoCorreo(nombreUsuario, puntajeFinal, puntajeMaximo);
+}
+
+// 3. Generar y descargar el Certificado PDF
+function descargarCertificado() {
+  const { jsPDF } = window.jspdf;
+  // Formato horizontal (landscape), milímetros, tamaño A4
+  const doc = new jsPDF({ orientation: "landscape", unit: "mm", format: "a4" });
+
+  const fecha = new Date().toLocaleDateString("es-EC");
+
+  // Marco decorativo
+  doc.setLineWidth(2);
+  doc.setDrawColor(232, 125, 13); // Naranja estilo Blender
+  doc.rect(10, 10, 277, 190);
+
+  // Textos del certificado
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(28);
+  doc.text("CERTIFICADO DE EVALUACIÓN", 148.5, 45, { align: "center" });
+
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(16);
+  doc.text("Se otorga el presente reconocimiento a:", 148.5, 70, { align: "center" });
+
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(24);
+  doc.setTextColor(232, 125, 13);
+  doc.text(nombreUsuario.toUpperCase(), 148.5, 90, { align: "center" });
+
+  doc.setTextColor(0, 0, 0);
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(15);
+  doc.text("Por haber completado satisfactoriamente la evaluación de Blender", 148.5, 112, { align: "center" });
+  doc.text(`Calificación obtenida: ${puntajeFinal} / ${puntajeMaximo}`, 148.5, 125, { align: "center" });
+
+  doc.setFontSize(12);
+  doc.text(`Fecha de emisión: ${fecha}`, 148.5, 155, { align: "center" });
+
+  // Descargar archivo
+  doc.save(`Certificado_Blender_${nombreUsuario.replace(/\s+/g, "_")}.pdf`);
+}
+
+// 4. Enviar correo de aviso usando EmailJS
+function enviarAvisoCorreo(nombre, nota, total) {
+  const parametros = {
+    estudiante: nombre,
+    calificacion: `${nota} / ${total}`,
+    fecha: new Date().toLocaleString("es-EC")
+  };
+
+  emailjs.send("TU_SERVICE_ID", "TU_TEMPLATE_ID", parametros)
+    .then(() => {
+      document.getElementById("estado-envio").innerText = "Resultados registrados y enviados correctamente.";
+    })
+    .catch((error) => {
+      console.error("Error al enviar correo:", error);
+      document.getElementById("estado-envio").innerText = "Evaluación finalizada (no se pudo enviar la notificación).";
+    });
+}
 document.addEventListener('DOMContentLoaded', () => {
   // --- FUNCIONALIDADES COMPLEMENTARIAS ---
   // 1. Barra de progreso de lectura
