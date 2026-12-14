@@ -348,10 +348,18 @@
 
     <!-- 13. EVALUACIÓN INTERACTIVA DE CONOCIMIENTOS -->
     <!-- Antes o al inicio de la evaluación -->
-<div id="inicio-evaluacion">
+<div id="inicio-evaluacion" class="tarjeta">
+  <h3>Antes de comenzar</h3>
   <label for="nombreEstudiante">Ingresa tu nombre completo:</label>
-  <input type="text" id="nombreEstudiante" placeholder="Ej. Juan Pérez" required>
-  <button onclick="iniciarEvaluacion()">Comenzar Evaluación</button>
+  <input
+    type="text"
+    id="nombreEstudiante"
+    placeholder="Ej. Juan Pérez"
+    required
+  >
+  <button type="button" id="btn-iniciar-eval" class="btn btn-primario">
+    Comenzar Evaluación
+  </button>
 </div>
 
     <section id="evaluacion" class="seccion seccion-alt">
@@ -359,7 +367,7 @@
         <h2>13. Evaluación de Conocimientos</h2>
         <p class="subtitulo">Responde las 10 preguntas sobre fundamentos de Blender. Debes completar todas antes de calificar.</p>
 
-        <form id="form-evaluacion" class="tarjeta" novalidate>
+        <form id="form-evaluacion" class="tarjeta" novalidate hidden>
           <div id="contenedor-preguntas"></div>
 
           <div id="error-validacion" class="alerta-error" hidden></div>
@@ -376,14 +384,14 @@
     
 
 <!-- Al finalizar la evaluación -->
-<div id="resultado-final" style="display: none;">
+<div id="resultado-final" class="resultado-caja" hidden>
   <h2>¡Evaluación finalizada!</h2>
 
   <p id="nombre-final"></p>
   <h3 id="calificacion-final"></h3>
   <p id="estado-final"></p>
 
-  <button onclick="descargarCertificado()">
+  <button type="button" onclick="descargarCertificado()">
     Descargar Certificado (PDF)
   </button>
 </div>
